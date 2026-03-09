@@ -7,6 +7,8 @@ https://xytoki.github.io/linptech-s2dw3-custom-image/
 3. 使用中枢网关自动化极客版或HA，写入URL到“屏幕功能配置-主题地址”字段。
 4. 在设备上验证效果。
 
+---
+
 ### theme.bin 格式说明
 
 #### 1. 总体结构
@@ -44,8 +46,6 @@ u32[0] = chk; // little-endian 存储
 
 zlib 解压后的原始数据为RGB565 LE格式的原始像素数据：分辨率：`240 x 320`，长度：`153600`字节。
 
----
-
 #### 5. padding长度计算
 
 ```text
@@ -55,19 +55,20 @@ u32[2] = payload_len
 file_size = 16 + payload_len
 ```
 
+---
 
 ### 部分官方主题URL
 
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/hy/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/yyyl/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/xnd/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/by/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/zcjb/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/zgj/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/my/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/ls/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/dx/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/lr/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/cd/theme.bin
-https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/czxq/theme.bin
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/hy/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/yyyl/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/xnd/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/by/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/zcjb/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/zgj/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/my/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/ls/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/dx/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/lr/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/cd/theme.bin  
+https://s2dw.ks3-cn-shanghai.ksyuncs.com/v1/czxq/theme.bin  
 

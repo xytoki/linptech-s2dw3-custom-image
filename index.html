@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>领普触屏开关S2自定义图片</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.css" />
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-foreground: #0f172a;
+      --muted: #64748b;
+      --muted-bg: #f1f5f9;
+      --border: #e2e8f0;
+      --input: #e2e8f0;
+      --ring: #94a3b8;
+      --primary: #0f172a;
+      --primary-foreground: #f8fafc;
+      --secondary: #f1f5f9;
+      --secondary-foreground: #0f172a;
+      --accent: #f8fafc;
+      --accent-foreground: #0f172a;
+      --success-bg: #f0fdf4;
+      --success-fg: #166534;
+      --danger-bg: #fef2f2;
+      --danger-fg: #b91c1c;
+      --radius: 0.5rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 24px;
+      color: var(--foreground);
+      background: var(--background);
+    }
+
+    .card {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 0.25rem);
+      padding: 22px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .page-header {
+      max-width: 1080px;
+      margin: 0 auto 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(22px, 3.5vw, 30px);
+      letter-spacing: 0.2px;
+    }
+
+    .desc {
+      margin: 6px 0 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    input[type="text"],
+    button {
+      font: inherit;
+    }
+
+    input[type="text"] {
+      min-width: 250px;
+      padding: 10px 12px;
+      border: 1px solid var(--input);
+      border-radius: var(--radius);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--ring);
+      box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+    }
+
+    button {
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    button:hover:not(:disabled) {
+      filter: brightness(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+      border-color: var(--border);
+    }
+
+    .btn-ghost {
+      border: 1px solid var(--input);
+      background: #fff;
+      color: var(--foreground);
+    }
+
+    button:disabled {
+      filter: grayscale(0.2);
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .preview-wrap {
+      margin-top: 8px;
+      display: flex;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .crop-area {
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 0.125rem);
+      background: #ffffff;
+      padding: 12px;
+      flex: 1;
+    }
+
+    .crop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .crop-tip {
+      display: none;
+    }
+
+    .zoom-tools {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .zoom-tools button {
+      min-width: 34px;
+      padding: 4px 8px;
+      font-size: 12px;
+      line-height: 1.1;
+    }
+
+    .crop-box {
+      width: 100%;
+      height: 460px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(45deg, #f1f5f9 25%, transparent 25%, transparent 75%, #f1f5f9 75%, #f1f5f9),
+        linear-gradient(45deg, #f1f5f9 25%, transparent 25%, transparent 75%, #f1f5f9 75%, #f1f5f9);
+      background-size: 16px 16px;
+      background-position: 0 0, 8px 8px;
+      position: relative;
+    }
+
+    .empty-state {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #ffffffd9;
+      z-index: 2;
+    }
+
+    .empty-state.hidden {
+      display: none;
+    }
+
+    .empty-state-text {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .pick-btn {
+      min-width: 120px;
+    }
+
+    #cropImage {
+      display: none;
+      max-width: 100%;
+    }
+
+    #cropImage.has-image {
+      display: block;
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 240px;
+    }
+
+    .download-btn {
+      width: 240px;
+    }
+
+    .preview-shell {
+      position: relative;
+      border-radius: 0;
+      padding: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: none;
+      width: fit-content;
+    }
+
+    .preview-empty {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 13px;
+      background: #f8fafc;
+    }
+
+    .preview {
+      width: 240px;
+      height: 320px;
+      border: 0;
+      border-radius: 0;
+      image-rendering: pixelated;
+      background: #fff;
+    }
+
+    .meta {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      line-height: 1.65;
+    }
+
+    .ok {
+      color: #166534;
+    }
+
+    .warn {
+      color: #92400e;
+    }
+
+    .err {
+      color: #b91c1c;
+    }
+
+    @media (max-width: 860px) {
+      .preview-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .right-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 720px) {
+      body {
+        padding: 14px;
+      }
+
+      .card {
+        padding: 14px;
+        border-radius: var(--radius);
+      }
+
+      .crop-box {
+        height: 320px;
+      }
+
+      input[type="text"] {
+        min-width: 180px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-header">
+    <h1>领普触屏开关S2自定义图片</h1>
+    <p class="desc">导出的theme.bin文件需部署到公网可访问的https服务器上（文件名不可修改），并用米家中枢极客版或HA推送到设备即可生效。</p>
+  </div>
+
+  <div class="card">
+    <input id="fileInput" type="file" accept="image/*" />
+
+    <div class="preview-wrap">
+      <div class="crop-area">
+        <div class="crop-head">
+          <p class="crop-tip">拖动/缩放裁剪框（比例固定 3:4）</p>
+          <div class="zoom-tools">
+            <button id="resetCropBtn" class="btn-secondary" disabled>重置</button>
+            <button id="fitCropBtn" class="btn-ghost" disabled>适配</button>
+            <button id="zoomOutBtn" class="btn-ghost" disabled>-</button>
+            <button id="zoomInBtn" class="btn-ghost" disabled>+</button>
+          </div>
+        </div>
+        <div class="crop-box">
+          <div id="emptyState" class="empty-state">
+            <div class="empty-state-text">未选择图片</div>
+            <button id="pickImageBtn" class="btn-primary pick-btn">选择图片</button>
+          </div>
+          <img id="cropImage" alt="crop source" />
+        </div>
+      </div>
+      <div class="right-panel">
+        <div class="preview-shell">
+          <canvas id="canvas" class="preview" width="240" height="320"></canvas>
+          <div id="previewEmpty" class="preview-empty">暂无预览</div>
+        </div>
+        <button id="buildBtn" class="btn-primary download-btn hidden" disabled>导出 theme.bin</button>
+        <button id="changeImageBtn" class="btn-secondary download-btn hidden">更换图片</button>
+        <div id="meta" class="meta">等待上传图片...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/cropperjs@1.6.2/dist/cropper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+  <script>
+    const WIDTH = 240;
+    const HEIGHT = 320;
+    const RAW_SIZE = WIDTH * HEIGHT * 2;
+    const ASPECT = WIDTH / HEIGHT;
+
+    const fileInput = document.getElementById("fileInput");
+    const pickImageBtn = document.getElementById("pickImageBtn");
+    const changeImageBtn = document.getElementById("changeImageBtn");
+    const emptyState = document.getElementById("emptyState");
+    const resetCropBtn = document.getElementById("resetCropBtn");
+    const fitCropBtn = document.getElementById("fitCropBtn");
+    const zoomInBtn = document.getElementById("zoomInBtn");
+    const zoomOutBtn = document.getElementById("zoomOutBtn");
+    const buildBtn = document.getElementById("buildBtn");
+    const previewEmpty = document.getElementById("previewEmpty");
+    const canvas = document.getElementById("canvas");
+    const cropImage = document.getElementById("cropImage");
+    const meta = document.getElementById("meta");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+
+    let cropper = null;
+    let objectUrl = "";
+    function setMeta(lines, klass = "") {
+      meta.className = `meta ${klass}`.trim();
+      meta.textContent = lines.join("\n");
+    }
+
+    function setError(message) {
+      setMeta([`错误: ${message}`], "err");
+    }
+
+    function setStatus(_message, _type = "") { }
+
+    function setActionButtons(enabled) {
+      resetCropBtn.disabled = !enabled;
+      fitCropBtn.disabled = !enabled;
+      zoomInBtn.disabled = !enabled;
+      zoomOutBtn.disabled = !enabled;
+      buildBtn.disabled = !enabled;
+    }
+
+    function setEmptyState(show) {
+      emptyState.classList.toggle("hidden", !show);
+    }
+
+    function setImageState(hasImage) {
+      setEmptyState(!hasImage);
+      previewEmpty.classList.toggle("hidden", hasImage);
+      buildBtn.classList.toggle("hidden", !hasImage);
+      changeImageBtn.classList.toggle("hidden", !hasImage);
+    }
+
+    function openFilePicker() {
+      fileInput.click();
+    }
+
+    function drawToCanvas(image) {
+      ctx.clearRect(0, 0, WIDTH, HEIGHT);
+      ctx.drawImage(image, 0, 0, WIDTH, HEIGHT);
+    }
+
+    function toRgb565Le(imageData) {
+      const rgba = imageData.data;
+      const out = new Uint8Array(RAW_SIZE);
+
+      let j = 0;
+      for (let i = 0; i < rgba.length; i += 4) {
+        const r5 = rgba[i] >> 3;
+        const g6 = rgba[i + 1] >> 2;
+        const b5 = rgba[i + 2] >> 3;
+        const rgb565 = (r5 << 11) | (g6 << 5) | b5;
+        out[j] = rgb565 & 0xff;
+        out[j + 1] = (rgb565 >> 8) & 0xff;
+        j += 2;
+      }
+      return out;
+    }
+
+    function align4(len) {
+      return (4 - (len % 4)) % 4;
+    }
+
+    function sumBytes32(bytes, start = 0) {
+      let sum = 0;
+      for (let i = start; i < bytes.length; i += 1) {
+        sum = (sum + bytes[i]) >>> 0;
+      }
+      return sum >>> 0;
+    }
+
+    function buildPackedFile(rawRgb565) {
+      const zlibBytes = window.pako.deflate(rawRgb565, { level: 6 });
+      const padLen = align4(zlibBytes.length);
+      const payloadLen = zlibBytes.length + padLen;
+
+      const out = new Uint8Array(16 + payloadLen);
+      out.set(zlibBytes, 16);
+      // padding 默认已是 0
+
+      const view = new DataView(out.buffer);
+      view.setUint32(4, RAW_SIZE, true);
+      view.setUint32(8, payloadLen, true);
+      view.setUint32(12, 0, true);
+
+      const checksum = sumBytes32(out, 4);
+      view.setUint32(0, checksum, true);
+
+      const verifyRaw = window.pako.inflate(out.subarray(16, 16 + zlibBytes.length));
+      if (verifyRaw.length !== RAW_SIZE) {
+        throw new Error(`回读解压长度异常: ${verifyRaw.length}`);
+      }
+
+      return {
+        fileBytes: out,
+        checksum,
+        zlibLen: zlibBytes.length,
+        padLen,
+        payloadLen,
+      };
+    }
+
+    function renderPreviewFromCropper() {
+      if (!cropper) return;
+
+      const cropped = cropper.getCroppedCanvas({
+        width: WIDTH,
+        height: HEIGHT,
+        imageSmoothingEnabled: true,
+        imageSmoothingQuality: "high",
+        fillColor: "#000000",
+      });
+
+      if (!cropped) return;
+      drawToCanvas(cropped);
+    }
+
+    function destroyCropper() {
+      if (cropper) {
+        cropper.destroy();
+        cropper = null;
+      }
+      cropImage.classList.remove("has-image");
+      setImageState(false);
+      setActionButtons(false);
+    }
+
+    function revokeObjectUrl() {
+      if (objectUrl) {
+        URL.revokeObjectURL(objectUrl);
+        objectUrl = "";
+      }
+    }
+
+    function initCropper() {
+      if (cropper) {
+        cropper.destroy();
+        cropper = null;
+      }
+
+      cropper = new window.Cropper(cropImage, {
+        aspectRatio: ASPECT,
+        viewMode: 1,
+        dragMode: "move",
+        autoCropArea: 0.95,
+        background: true,
+        guides: true,
+        movable: true,
+        zoomable: true,
+        cropBoxMovable: true,
+        cropBoxResizable: true,
+        responsive: true,
+        ready() {
+          setImageState(true);
+          renderPreviewFromCropper();
+          setActionButtons(true);
+          setStatus("已就绪：调整裁剪区域后可直接导出", "ok");
+        },
+        crop() {
+          renderPreviewFromCropper();
+        },
+      });
+    }
+
+    fileInput.addEventListener("change", async () => {
+      const file = fileInput.files && fileInput.files[0];
+      destroyCropper();
+      revokeObjectUrl();
+      setActionButtons(false);
+
+      if (!file) {
+        setStatus("就绪：请先上传图片");
+        setMeta(["等待上传图片..."]);
+        cropImage.removeAttribute("src");
+        cropImage.classList.remove("has-image");
+        setImageState(false);
+        return;
+      }
+      setStatus("处理中：正在读取图片...", "busy");
+
+      if (!window.pako || typeof window.pako.deflate !== "function") {
+        setError("pako 加载失败，请检查网络后刷新页面");
+        return;
+      }
+
+      if (!window.Cropper) {
+        setError("Cropper.js 加载失败，请检查网络后刷新页面");
+        return;
+      }
+
+      try {
+        const bitmap = await createImageBitmap(file);
+        const sourceSize = `${bitmap.width}x${bitmap.height}`;
+
+        objectUrl = URL.createObjectURL(file);
+        cropImage.onload = () => {
+          cropImage.classList.add("has-image");
+          setImageState(true);
+          initCropper();
+        };
+        cropImage.src = objectUrl;
+
+        bitmap.close();
+
+        setMeta(
+          [
+            `源尺寸: ${sourceSize}`,
+            `目标尺寸: ${WIDTH}x${HEIGHT}`,
+          ],
+          "ok"
+        );
+      } catch (err) {
+        setError(err && err.message ? err.message : String(err));
+      }
+    });
+
+    pickImageBtn.addEventListener("click", openFilePicker);
+    changeImageBtn.addEventListener("click", openFilePicker);
+
+    resetCropBtn.addEventListener("click", () => {
+      if (!cropper) return;
+      cropper.reset();
+      renderPreviewFromCropper();
+      setStatus("裁剪框已重置", "ok");
+    });
+
+    fitCropBtn.addEventListener("click", () => {
+      if (!cropper) return;
+      cropper.reset();
+      cropper.zoomTo(1);
+      renderPreviewFromCropper();
+      setStatus("已居中适配", "ok");
+    });
+
+    zoomInBtn.addEventListener("click", () => {
+      if (!cropper) return;
+      cropper.zoom(0.1);
+      renderPreviewFromCropper();
+    });
+
+    zoomOutBtn.addEventListener("click", () => {
+      if (!cropper) return;
+      cropper.zoom(-0.1);
+      renderPreviewFromCropper();
+    });
+
+    buildBtn.addEventListener("click", async () => {
+      try {
+        if (!cropper) {
+          throw new Error("请先上传图片");
+        }
+
+        setStatus("处理中：正在生成 BIN，请稍候...", "busy");
+        buildBtn.disabled = true;
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+
+        renderPreviewFromCropper();
+        const imageData = ctx.getImageData(0, 0, WIDTH, HEIGHT);
+        const rawRgb565 = toRgb565Le(imageData);
+        const packed = buildPackedFile(rawRgb565);
+
+        const name = "theme.bin";
+        const blob = new Blob([packed.fileBytes], { type: "application/octet-stream" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.click();
+        URL.revokeObjectURL(url);
+
+        setMeta(
+          [
+            `raw大小(u32[1]): ${RAW_SIZE}`,
+            `zlib大小: ${packed.zlibLen}`,
+            `padding: ${packed.padLen}`,
+            `payload大小(u32[2]): ${packed.payloadLen}`,
+            `checksum(u32[0]): 0x${packed.checksum.toString(16).padStart(8, "0")}`,
+            `总大小: ${packed.fileBytes.length}`,
+          ],
+          "ok"
+        );
+        setStatus("导出成功：BIN 已下载", "ok");
+      } catch (err) {
+        setError(err && err.message ? err.message : String(err));
+      } finally {
+        buildBtn.disabled = !cropper;
+      }
+    });
+
+    window.addEventListener("beforeunload", () => {
+      destroyCropper();
+      revokeObjectUrl();
+    });
+
+    setImageState(false);
+  </script>
+</body>
+
+</html>
